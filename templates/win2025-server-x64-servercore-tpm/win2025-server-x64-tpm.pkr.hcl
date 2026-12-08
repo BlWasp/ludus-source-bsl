@@ -149,10 +149,10 @@ source "proxmox-iso" "win2025-server-x64-tpm" {
     pre_enrolled_keys = true
     efi_type          = "4m"
   }
-  tpm_config {
-    tpm_storage_pool = "${var.proxmox_storage_pool}"
-    tpm_version      = "v2.0"
-  }
+#  tpm_config {
+#    tpm_storage_pool = "${var.proxmox_storage_pool}"
+#    tpm_version      = "v2.0"
+#  }
   # End Win11 required option
 
   communicator    = "winrm"
@@ -192,17 +192,17 @@ source "proxmox-iso" "win2025-server-x64-tpm" {
 build {
   sources = ["source.proxmox-iso.win2025-server-x64-tpm"]
 
-  provisioner "ansible" {
-    playbook_file = "ansible/windows_update_security_updates.yml"
-    use_proxy     = false
-    user          = "${var.winrm_username}"
-    extra_arguments = [
-      "-e", "ansible_winrm_server_cert_validation=ignore",
-      "-e", "ansible_winrm_connection_timeout=300"
-    ]
-    ansible_env_vars   = ["ANSIBLE_HOME=${var.ansible_home}"]
-    skip_version_check = true
-  }
+  #provisioner "ansible" {
+  #  playbook_file = "ansible/windows_update_security_updates.yml"
+  #  use_proxy     = false
+  #  user          = "${var.winrm_username}"
+  #  extra_arguments = [
+  #    "-e", "ansible_winrm_server_cert_validation=ignore",
+  #    "-e", "ansible_winrm_connection_timeout=300"
+  #  ]
+  #  ansible_env_vars   = ["ANSIBLE_HOME=${var.ansible_home}"]
+  #  skip_version_check = true
+  #}
 
   provisioner "windows-shell" {
     scripts = ["scripts/disablewinupdate.bat"]
