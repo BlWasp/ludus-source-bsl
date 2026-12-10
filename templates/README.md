@@ -39,6 +39,7 @@ The name in the first column is what you pass to `ludus templates build -n`.
 | `win2019-server-x64-template` | Windows Server 2019 (x64). |
 | `win2019-server-x64-no-security-updates-template` | Windows Server 2019 (x64) built without security updates, for patch-gap and vulnerability labs. |
 | `win2025-server-x64-tpm-template` | Windows Server 2025 (x64) with a virtual TPM for Secure Boot. |
+| `win2025-server-x64-servercore-template` | Windows Server 2025 (x64) without a TPM and without any update. |
 
 ### Linux
 

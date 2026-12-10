@@ -40,7 +40,7 @@ variable "vm_memory" {
 
 variable "vm_name" {
   type    = string
-  default = "win2025-server-x64-tpm-servercore-template"
+  default = "win2025-server-x64-servercore-template"
 }
 
 variable "winrm_password" {
@@ -94,7 +94,7 @@ locals {
   template_description = "Windows Server 2025 64-bit Server Core template built ${legacy_isotime("2006-01-02 03:04:05")} username:password => localuser:password"
 }
 
-source "proxmox-iso" "win2025-server-x64-tpm" {
+source "proxmox-iso" "win2025-server-x64-servercore-no-update" {
   # Hit the "Press any key to boot from CD ROM"
   boot_wait = "-1s" # To set boot_wait to 0s, use a negative number, such as "-1s"
   boot_command = [  # 120 seconds of enters to cover all different speeds of disks as windows boots
@@ -190,7 +190,7 @@ source "proxmox-iso" "win2025-server-x64-tpm" {
 }
 
 build {
-  sources = ["source.proxmox-iso.win2025-server-x64-tpm"]
+  sources = ["source.proxmox-iso.win2025-server-x64-servercore-no-update"]
 
   #provisioner "ansible" {
   #  playbook_file = "ansible/windows_update_security_updates.yml"
